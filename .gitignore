@@ -1,0 +1,27 @@
+# dependencies
+node_modules
+
+# Next.js build output
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+
+# environment (only the example is committed)
+.env*
+!.env.example
+
+# deployment
+.vercel
+
+# OS / editor
+.DS_Store
+.vscode
+.idea
+
+# local tooling
+.claude/
+
+# private: client brief, call notes, pricing proposals, old design backup
+notes/
+backup/
