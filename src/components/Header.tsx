@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Phone } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { hasDarkHero, nav, site, whatsappLink } from "@/data/site";
 
@@ -35,7 +35,13 @@ export function Header() {
       if (e.key === "Escape") setOpen(false);
     };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    // keep the page still behind the open menu
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
   }, [open]);
 
   const darkTop = hasDarkHero(pathname);
@@ -51,6 +57,8 @@ export function Header() {
 
   return (
     <>
+      {/* tap anywhere outside the menu to close it */}
+      {open && <div className="fixed inset-0 z-[89] bg-navy-deep/40 backdrop-blur-[2px] lg:hidden" onClick={() => setOpen(false)} aria-hidden="true" />}
       <header className={`fixed inset-x-0 top-0 z-90 transition-all duration-300 ${pill ? "px-4" : "px-0"}`}>
         <div
           className={`mx-auto flex items-center justify-between gap-4 transition-all duration-300 ${
@@ -102,7 +110,7 @@ export function Header() {
                 open && !light ? "bg-navy" : ""
               }`}
             >
-              <span aria-hidden="true">{open ? "✕" : "☰"}</span>
+              {open ? <X className="h-[1.1rem] w-[1.1rem]" strokeWidth={2.2} aria-hidden="true" /> : <Menu className="h-[1.1rem] w-[1.1rem]" strokeWidth={2.2} aria-hidden="true" />}
             </button>
           </div>
         </div>
@@ -118,9 +126,13 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className={`rounded-xl px-4 py-3 text-sm font-bold hover:bg-white/10 ${isActive(item.href) ? "text-mustard" : "text-white/85"}`}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className={`flex items-center justify-between rounded-xl px-4 py-3.5 text-[0.95rem] font-bold transition hover:bg-white/10 ${isActive(item.href) ? "bg-white/[0.06] text-mustard" : "text-white/85"}`}
                 >
                   {item.label}
+                  <span aria-hidden="true" className={isActive(item.href) ? "text-mustard" : "text-white/30"}>
+                    →
+                  </span>
                 </Link>
               ))}
             </nav>
@@ -128,7 +140,7 @@ export function Header() {
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 block w-full rounded-xl bg-white px-5 py-3 text-center text-sm font-extrabold tracking-widest text-navy uppercase"
+              className="mt-3 block w-full rounded-xl bg-white px-5 py-3.5 text-center text-sm font-extrabold tracking-widest text-navy uppercase"
             >
               Get a quote
             </a>

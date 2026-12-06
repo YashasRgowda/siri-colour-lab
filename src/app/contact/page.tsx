@@ -71,7 +71,7 @@ export default function ContactPage() {
                   href={site.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-block text-[0.72rem] font-extrabold tracking-widest text-terra uppercase hover:underline"
+                  className="hit mt-3 inline-block text-[0.72rem] font-extrabold tracking-widest text-terra uppercase hover:underline"
                 >
                   Get directions →
                 </a>

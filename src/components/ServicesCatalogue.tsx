@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { Service, ServiceGroup } from "@/data/services";
+import { Search } from "lucide-react";
 import { ServiceCard } from "./ServiceCard";
 
 const GROUPS: ("All" | ServiceGroup)[] = ["All", "Photography", "Printing", "Design"];
@@ -49,11 +50,9 @@ export function ServicesCatalogue({ services }: { services: Service[] }) {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search albums, canvas, frames…"
-            className="w-full rounded-full border border-ink/20 bg-paper py-2.5 pr-4 pl-10 text-sm outline-none transition focus:border-navy sm:w-72"
+            className="w-full rounded-full border border-ink/20 bg-paper py-2.5 pr-4 pl-10 text-base outline-none sm:text-sm transition focus:border-navy sm:w-72"
           />
-          <span className="absolute top-1/2 left-4 -translate-y-1/2 text-ink/40" aria-hidden="true">
-            ⌕
-          </span>
+          <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-ink/40" strokeWidth={2.2} aria-hidden="true" />
         </label>
       </div>
 

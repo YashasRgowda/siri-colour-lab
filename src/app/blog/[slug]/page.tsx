@@ -51,7 +51,7 @@ function Render({ b }: { b: Block }) {
             <thead className="bg-navy text-cream">
               <tr>
                 {b.head.map((h) => (
-                  <th key={h} scope="col" className="px-5 py-3.5 text-[0.62rem] font-extrabold tracking-widest uppercase">
+                  <th key={h} scope="col" className="px-5 py-3.5 text-[0.66rem] font-extrabold tracking-widest uppercase">
                     {h}
                   </th>
                 ))}
@@ -101,14 +101,15 @@ export default async function PostPage({ params }: Props) {
             ]}
           />
           <h1 className="display text-3xl leading-tight font-black tracking-tight text-navy sm:text-5xl">{p.title}</h1>
-          <p className="mt-4 flex flex-wrap items-center gap-2 text-[0.72rem] font-bold tracking-widest text-ink/45 uppercase">
-            <span>Siri Colour Lab</span>
-            <span aria-hidden="true">·</span>
+          <p className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-2 text-[0.72rem] font-bold tracking-widest text-ink/45 uppercase">
+            <span className="mr-1 rounded-full bg-terra/10 px-3 py-1 text-terra">{p.category}</span>
+            <span className="hidden sm:inline">Siri Colour Lab</span>
+            <span aria-hidden="true" className="hidden sm:inline">
+              ·
+            </span>
             <time dateTime={p.date}>{formatDate(p.date)}</time>
             <span aria-hidden="true">·</span>
             <span>{p.readMins} min read</span>
-            <span aria-hidden="true">·</span>
-            <span className="text-terra">{p.category}</span>
           </p>
           <p className="mt-6 border-l-4 border-terra/40 pl-5 text-[1.05rem] leading-relaxed text-ink/70">{p.description}</p>
           <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-2xl bg-cream-2">
@@ -128,7 +129,7 @@ export default async function PostPage({ params }: Props) {
                 message={`Hi Siri Colour Lab, I read "${p.title}" and have a question.`}
                 cta="Ask on WhatsApp"
               />
-              <Link href={`/services/${service.slug}`} className="mt-4 inline-block text-[0.72rem] font-extrabold tracking-widest text-terra uppercase hover:underline">
+              <Link href={`/services/${service.slug}`} className="hit mt-4 inline-block text-[0.72rem] font-extrabold tracking-widest text-terra uppercase hover:underline">
                 See the {service.title.toLowerCase()} page →
               </Link>
             </div>
@@ -141,7 +142,7 @@ export default async function PostPage({ params }: Props) {
               <h2 id="more-title" className="display text-2xl font-black tracking-wide text-navy uppercase">
                 Keep reading
               </h2>
-              <Link href="/blog" className="text-[0.72rem] font-extrabold tracking-widest text-terra uppercase hover:underline">
+              <Link href="/blog" className="hit text-[0.72rem] font-extrabold tracking-widest text-terra uppercase hover:underline">
                 All guides →
               </Link>
             </div>

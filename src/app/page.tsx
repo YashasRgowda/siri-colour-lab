@@ -113,7 +113,7 @@ export default function Home() {
         {/* top shade sits under the wordmark so the letters stay bright */}
         <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/55 via-transparent to-transparent" />
 
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[13%] flex justify-center px-3 md:top-[17%]">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[13%] flex justify-center px-3 md:top-[17%] md:portrait:top-[25%] lg:portrait:top-[32%]">
           <p className="hero-wordmark word-in text-center">
             <span className="md:hidden">
               Siri
@@ -141,7 +141,7 @@ export default function Home() {
             height={1383}
             preload
             sizes="(min-width: 768px) 700px, 104vw"
-            className="hero-fade relative w-[104vw] max-w-none md:w-[min(56vw,80svh)] lg:w-[min(48vw,86svh)]"
+            className="hero-fade relative w-[104vw] max-w-none md:w-[min(56vw,80svh)] lg:w-[min(48vw,86svh)] md:portrait:w-[82vw] lg:portrait:w-[min(76vw,62svh)]"
             style={{ animationDelay: "0.2s" }}
           />
         </div>
@@ -172,9 +172,9 @@ export default function Home() {
               <div className="flex flex-wrap items-end justify-between gap-5">
                 <div>
                   <Pill>Our Services</Pill>
-                  <h2 id="services-title" className="mt-4 max-w-xl text-3xl leading-tight font-extrabold tracking-tight text-ink sm:text-4xl">
-                    From the First Click to
-                    <br className="hidden sm:block" /> the Frame on Your Wall
+                  <h2 id="services-title" className="display mt-4 max-w-xl text-3xl leading-[1.05] font-extrabold tracking-tight text-ink uppercase sm:text-4xl">
+                    From the first click to
+                    <br className="hidden sm:block" /> the frame on your wall
                   </h2>
                 </div>
                 <PillLink href="/services">See All Services</PillLink>
@@ -222,7 +222,7 @@ export default function Home() {
 
         {/* ─────────── MADE IN OUR LAB (ticker) ─────────── */}
         <section className="border-y border-ink/10 bg-paper/70 py-7" aria-label="Made in our lab">
-          <p className="mb-5 text-center text-[0.6rem] font-extrabold tracking-[0.32em] text-ink/40 uppercase">Made in our lab</p>
+          <p className="mb-5 text-center text-[0.65rem] font-extrabold tracking-[0.32em] text-ink/40 uppercase">Made in our lab</p>
           <div className="relative overflow-hidden">
             <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-paper to-transparent lg:w-28" />
             <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-paper to-transparent lg:w-28" />
@@ -276,10 +276,10 @@ export default function Home() {
                           style={s.card.pos ? { objectPosition: s.card.pos } : undefined}
                         />
                         <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-navy-deep/60 to-transparent" />
-                        <span className="absolute top-2 left-2 rounded-full bg-cream/95 px-2 py-1 text-[0.55rem] font-extrabold tracking-widest text-navy uppercase sm:top-3 sm:left-3 sm:px-3 sm:py-1.5 sm:text-[0.65rem]">
+                        <span className="absolute top-2 left-2 rounded-full bg-cream/95 px-2 py-1 text-[0.66rem] font-extrabold tracking-widest text-navy uppercase sm:top-3 sm:left-3 sm:px-3 sm:py-1.5 sm:text-[0.65rem]">
                           {s.chip}
                         </span>
-                        <span className="absolute top-2 right-2 hidden rounded-full bg-terra px-2.5 py-1 text-[0.55rem] font-extrabold tracking-widest text-cream uppercase sm:inline-block sm:top-3 sm:right-3 sm:px-3 sm:py-1.5 sm:text-[0.6rem]">
+                        <span className="absolute top-2 right-2 hidden rounded-full bg-terra px-2.5 py-1 text-[0.66rem] font-extrabold tracking-widest text-cream uppercase sm:inline-block sm:top-3 sm:right-3 sm:px-3 sm:py-1.5 sm:text-[0.65rem]">
                           {badge}
                         </span>
                       </div>
@@ -295,14 +295,14 @@ export default function Home() {
                         <div className="mt-auto border-t border-dashed border-ink/15 pt-3 sm:pt-4">
                           <div className="mt-3 flex flex-col gap-2.5 sm:mt-0 sm:flex-row sm:items-end sm:justify-between">
                             <div>
-                              <p className="text-[0.55rem] font-bold tracking-widest text-ink/40 uppercase sm:text-[0.62rem]">You get</p>
+                              <p className="text-[0.66rem] font-bold tracking-widest text-ink/40 uppercase sm:text-[0.66rem]">You get</p>
                               <p className="display text-[0.85rem] font-black text-ink sm:text-base">{s.deliver}</p>
                             </div>
                             <a
                               href={whatsappLink(`Hi Siri Colour Lab, I'm interested in ${s.title}. Could you share details?`)}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="btn-terra w-full shrink-0 rounded-full px-3 py-2 text-center text-[0.6rem] font-extrabold tracking-widest uppercase sm:w-auto sm:px-4 sm:py-2.5 sm:text-[0.68rem]"
+                              className="btn-terra w-full shrink-0 rounded-full px-3 py-2 text-center text-[0.65rem] font-extrabold tracking-widest uppercase sm:w-auto sm:px-4 sm:py-2.5 sm:text-[0.68rem]"
                             >
                               Enquire now
                             </a>
@@ -318,7 +318,7 @@ export default function Home() {
         </section>
 
         {/* ─────────── FAQ ─────────── */}
-        <section className="bg-cream-2/40 py-20 lg:py-28" aria-labelledby="faq-title">
+        <section className="bg-cream-2/50 pt-6 pb-20 lg:pt-10 lg:pb-28" aria-labelledby="faq-title">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
             <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
               <Reveal>
@@ -415,7 +415,7 @@ export default function Home() {
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <Pill className="text-[0.62rem]">From the lab</Pill>
+                <Pill className="text-[0.66rem]">From the lab</Pill>
                 <h2 id="reels-title" className="display mt-4 text-2xl font-extrabold tracking-tight text-ink uppercase sm:text-3xl">
                   Reels from our lab
                 </h2>

@@ -395,6 +395,7 @@ body {
 
 /* ── Buttons & hover effects ── */
 .btn-navy {
+  border: 2px solid transparent; /* same height as the outlined buttons beside it */
   background: var(--navy);
   color: var(--cream);
   transition:
@@ -408,6 +409,7 @@ body {
   box-shadow: 0 10px 24px -10px #061c4e8c;
 }
 .btn-terra {
+  border: 2px solid transparent;
   background: var(--terra);
   color: #fff8ec;
   transition:
@@ -419,6 +421,16 @@ body {
   background: var(--terra-deep);
   transform: translateY(-2px);
   box-shadow: 0 10px 24px -10px #9c41168c;
+}
+
+/* Invisible padding around small text links and dots, so they're easy to tap on a phone */
+.hit {
+  position: relative;
+}
+.hit::before {
+  content: "";
+  position: absolute;
+  inset: -12px -6px;
 }
 
 /* Light sweep across photo cards */

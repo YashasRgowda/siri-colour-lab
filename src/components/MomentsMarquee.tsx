@@ -55,12 +55,12 @@ export function MomentsMarquee({ items }: { items: Moment[] }) {
                   </div>
                 </div>
                 <h3 className={`display relative text-center text-xl font-extrabold tracking-[0.14em] uppercase ${t.title}`}>{m.title}</h3>
-                <p className={`relative mt-1 text-center text-[0.6rem] font-bold tracking-widest uppercase ${t.meta}`}>{m.meta}</p>
+                <p className={`relative mt-1 text-center text-[0.65rem] font-bold tracking-widest uppercase ${t.meta}`}>{m.meta}</p>
                 <p className={`relative mt-3 flex-1 text-center text-[0.78rem] leading-relaxed ${t.text}`}>{m.text}</p>
                 <Link
                   href={m.href}
                   tabIndex={clone ? -1 : undefined}
-                  className={`relative mx-auto mt-4 flex items-center gap-2 rounded-full px-6 py-2.5 text-[0.62rem] font-extrabold tracking-widest uppercase transition ${t.btn}`}
+                  className={`relative mx-auto mt-4 flex items-center gap-2 rounded-full px-6 py-2.5 text-[0.66rem] font-extrabold tracking-widest uppercase transition ${t.btn}`}
                 >
                   {m.cta} <span aria-hidden="true">→</span>
                 </Link>

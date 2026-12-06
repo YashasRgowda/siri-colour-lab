@@ -74,7 +74,7 @@ export function SpreadStack({ spreads, title, eyebrow }: { spreads: Spread[]; ti
             );
           })}
         </div>
-        <div className="mt-5 flex justify-center gap-1.5">
+        <div className="mt-5 flex justify-center gap-2.5">
           {spreads.map((s, k) => (
             <button
               key={s.src}
@@ -82,7 +82,7 @@ export function SpreadStack({ spreads, title, eyebrow }: { spreads: Spread[]; ti
               onClick={() => setTop(k)}
               aria-label={`Show spread ${k + 1}`}
               aria-current={k === top || undefined}
-              className={`h-1.5 rounded-full transition-all duration-300 ${k === top ? "w-6 bg-navy" : "w-1.5 bg-ink/20 hover:bg-ink/40"}`}
+              className={`hit h-1.5 rounded-full transition-all duration-300 ${k === top ? "w-6 bg-navy" : "w-1.5 bg-ink/20 hover:bg-ink/40"}`}
             />
           ))}
         </div>

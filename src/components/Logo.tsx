@@ -10,7 +10,7 @@ export function Logo({ light = false, large = false }: { light?: boolean; large?
         <span className={`display whitespace-nowrap font-extrabold transition-colors duration-300 ${large ? "text-[1.3rem]" : "text-[1.08rem]"} ${light ? "text-white" : "text-navy"}`}>
           Siri Colour Lab
         </span>
-        <span className={`mt-1 whitespace-nowrap text-[0.55rem] transition-colors duration-300 font-semibold uppercase tracking-[0.24em] ${light ? "text-white/60" : "text-ink/45"}`}>
+        <span className={`mt-1 whitespace-nowrap text-[0.62rem] transition-colors duration-300 font-semibold uppercase tracking-[0.24em] ${light ? "text-white/60" : "text-ink/45"}`}>
           For fine prints
         </span>
       </span>

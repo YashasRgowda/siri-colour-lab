@@ -63,14 +63,14 @@ export function SnapRow({ children, labels }: { children: ReactNode; labels: str
             <path d="M9 5l7 7-7 7" />
           </svg>
         </button>
-        <div className="flex gap-1.5">
+        <div className="flex gap-2.5">
           {labels.map((l, i) => (
             <button
               key={l}
               type="button"
               onClick={() => show(i)}
               aria-label={`Show “${l}”`}
-              className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? "w-6 bg-navy" : "w-1.5 bg-ink/20"}`}
+              className={`hit h-1.5 rounded-full transition-all duration-300 ${i === active ? "w-6 bg-navy" : "w-1.5 bg-ink/20"}`}
             />
           ))}
         </div>

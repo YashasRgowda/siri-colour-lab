@@ -13,9 +13,9 @@ export function Footer() {
         <ColourWheel size={420} mono />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-5 pt-16 pb-8 lg:px-8">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
-          <div>
+      <div className="relative mx-auto max-w-7xl px-5 pt-16 pb-28 md:pb-8 lg:px-8">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] md:gap-12">
+          <div className="col-span-2 md:col-span-1">
             <Logo light large />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-cream/60">
               A photo studio and professional colour lab in Gandhi Bazaar. Shot, designed and printed under one roof since {site.founded}.
@@ -25,7 +25,7 @@ export function Footer() {
 
           <div>
             <p className="eyebrow mb-4 text-mustard">Services</p>
-            <ul className="grid gap-2.5 text-sm text-cream/70">
+            <ul className="grid gap-3.5 text-sm text-cream/70 md:gap-2.5">
               {serviceLinks.map((s) => (
                 <li key={s.slug}>
                   <Link href={`/services/${s.slug}`} className="transition hover:text-cream">
@@ -43,7 +43,7 @@ export function Footer() {
 
           <div>
             <p className="eyebrow mb-4 text-mustard">Studio</p>
-            <ul className="grid gap-2.5 text-sm text-cream/70">
+            <ul className="grid gap-3.5 text-sm text-cream/70 md:gap-2.5">
               <li>
                 <Link href="/about" className="transition hover:text-cream">
                   About us
@@ -67,10 +67,10 @@ export function Footer() {
               <li>
                 <Link
                   href="/for-photographers"
-                  className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-mustard/15 px-3 py-1.5 text-[0.72rem] font-extrabold tracking-wide text-mustard transition hover:bg-mustard hover:text-navy"
+                  className="mt-1 inline-flex flex-wrap items-center gap-1.5 rounded-2xl bg-mustard/15 px-3 py-1.5 text-[0.72rem] font-extrabold tracking-wide text-mustard transition hover:bg-mustard hover:text-navy"
                 >
                   For photographers
-                  <span className="rounded-full bg-mustard/25 px-1.5 py-0.5 text-[0.55rem] tracking-[0.12em] uppercase">Trade rates</span>
+                  <span className="rounded-full bg-mustard/25 px-1.5 py-0.5 text-[0.64rem] tracking-[0.12em] uppercase">Trade rates</span>
                 </Link>
               </li>
               <li>
@@ -81,12 +81,12 @@ export function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className="col-span-2 md:col-span-1">
             <p className="eyebrow mb-4 text-mustard">Talk to us</p>
             <a href={`tel:${site.primaryPhone.tel}`} className="display block text-2xl font-black text-cream">
               {site.primaryPhone.display}
             </a>
-            <a href={`mailto:${site.email}`} className="mt-1 block text-sm text-cream/70 transition hover:text-cream">
+            <a href={`mailto:${site.email}`} className="mt-1 inline-block py-1.5 text-sm text-cream/70 transition hover:text-cream">
               {site.email}
             </a>
             <div className="mt-5 flex gap-3">
@@ -115,7 +115,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-cream/15 pt-6 text-xs text-cream/45 sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t text-center border-cream/15 pt-6 text-xs text-cream/45 sm:flex-row">
           <p>© {year} Siri Colour Lab, Basavanagudi. All rights reserved.</p>
           <p className="tracking-widest uppercase">Studio · Lab · Albums · Prints</p>
         </div>

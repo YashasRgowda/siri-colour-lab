@@ -70,18 +70,18 @@ export default function ForPhotographers() {
               <span className="text-mustard">&amp; print lab.</span>
             </h1>
             <p className="mt-5 max-w-md text-[0.98rem] leading-relaxed text-cream/70">Bangalore studios send us their albums and prints. Same colour, every order.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
                 href={whatsappLink(tradeMsg)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-terra rounded-full px-7 py-3.5 text-[0.72rem] font-extrabold tracking-widest uppercase"
+                className="btn-terra rounded-full px-7 py-3.5 text-center text-[0.72rem] font-extrabold tracking-widest uppercase"
               >
                 Get the rate card
               </a>
               <a
                 href={`tel:${site.primaryPhone.tel}`}
-                className="rounded-full border-2 border-cream/25 px-7 py-3.5 text-[0.72rem] font-extrabold tracking-widest text-cream uppercase transition hover:border-cream hover:bg-cream hover:text-navy"
+                className="rounded-full border-2 border-cream/25 px-7 py-3.5 text-center text-[0.72rem] font-extrabold tracking-widest text-cream uppercase transition hover:border-cream hover:bg-cream hover:text-navy"
               >
                 Call the lab
               </a>
@@ -95,7 +95,7 @@ export default function ForPhotographers() {
                 <div key={l}>
                   <dt className="sr-only">{l}</dt>
                   <dd className="display text-2xl font-black text-cream sm:text-3xl">{n}</dd>
-                  <dd className="mt-1 text-[0.6rem] font-bold tracking-widest text-cream/50 uppercase">{l}</dd>
+                  <dd className="mt-1 text-[0.65rem] font-bold tracking-widest text-cream/50 uppercase">{l}</dd>
                 </div>
               ))}
             </dl>
@@ -114,7 +114,7 @@ export default function ForPhotographers() {
             <div className="absolute -bottom-5 left-5 flex items-center gap-3 rounded-2xl bg-cream px-5 py-3.5 shadow-[0_20px_40px_-18px_rgba(0,0,0,0.6)] lg:-left-8">
               <span className="h-2 w-2 animate-pulse rounded-full bg-terra" aria-hidden="true" />
               <span>
-                <span className="block text-[0.6rem] font-bold tracking-widest text-ink/45 uppercase">Filmed in our lab</span>
+                <span className="block text-[0.65rem] font-bold tracking-widest text-ink/45 uppercase">Filmed in our lab</span>
                 <span className="display block text-lg leading-tight font-black text-navy">Printed, bound, checked</span>
               </span>
             </div>
@@ -136,17 +136,17 @@ export default function ForPhotographers() {
               <p className="max-w-xs text-[0.85rem] leading-relaxed text-ink/55">Everything below is printed and bound in our own lab.</p>
             </div>
           </Reveal>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {offers.map((o, k) => (
               <Reveal key={o.t} delay={k * 0.08} className="h-full">
                 <article className="lift group flex h-full flex-col overflow-hidden rounded-2xl bg-paper shadow-[0_2px_8px_rgba(35,32,22,0.08)]">
                   <div className="shine relative aspect-[4/3] overflow-hidden">
                     <Image src={o.img} alt={o.alt} fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                    <span className="absolute top-3 left-3 rounded-full bg-cream/95 px-3 py-1.5 text-[0.6rem] font-extrabold tracking-widest text-navy uppercase">{o.spec}</span>
+                    <span className="absolute top-2 left-2 rounded-full bg-cream/95 px-2.5 py-1 text-[0.62rem] font-extrabold tracking-wider text-navy uppercase sm:top-3 sm:left-3 sm:px-3 sm:py-1.5 sm:text-[0.65rem] sm:tracking-widest">{o.spec}</span>
                   </div>
-                  <div className="px-5 pt-4 pb-5">
-                    <h3 className="display text-xl font-black text-navy">{o.t}</h3>
-                    <p className="mt-1 text-[0.84rem] leading-relaxed text-ink/60">{o.d}</p>
+                  <div className="px-3.5 pt-3 pb-4 sm:px-5 sm:pt-4 sm:pb-5">
+                    <h3 className="display text-base leading-tight font-black text-navy sm:text-xl">{o.t}</h3>
+                    <p className="mt-1 text-[0.78rem] leading-relaxed text-ink/60 sm:text-[0.84rem]">{o.d}</p>
                   </div>
                 </article>
               </Reveal>
@@ -177,7 +177,7 @@ export default function ForPhotographers() {
               <dl className="grid gap-4 sm:grid-cols-2">
                 {finishes.map((f) => (
                   <div key={f.k} className="rounded-2xl border border-cream/10 bg-white/[0.04] p-6">
-                    <dt className="text-[0.62rem] font-extrabold tracking-widest text-mustard uppercase">{f.k}</dt>
+                    <dt className="text-[0.66rem] font-extrabold tracking-widest text-mustard uppercase">{f.k}</dt>
                     <dd className="mt-4 flex flex-wrap gap-2">
                       {f.v.map((v) => (
                         <span key={v} className="rounded-full border border-cream/20 px-3 py-1.5 text-[0.78rem] font-semibold text-cream/85">
@@ -200,15 +200,20 @@ export default function ForPhotographers() {
               How a trade order works
             </h2>
           </Reveal>
-          <ol className="relative mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="relative mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             <span className="pointer-events-none absolute top-7 right-[12%] left-[12%] hidden border-t-2 border-dashed border-terra/30 lg:block" aria-hidden="true" />
             {steps.map(({ Icon, t, d }, k) => (
               <Reveal as="li" key={t} delay={k * 0.08} className="relative flex flex-col">
-                <span className="stamp relative z-10 mx-auto grid h-14 w-14 place-items-center bg-cream text-terra lg:mx-0">
+                <span className="stamp relative z-10 hidden h-14 w-14 place-items-center bg-cream text-terra sm:mx-auto sm:grid lg:mx-0">
                   <span className="display text-lg font-black">{k + 1}</span>
                 </span>
-                <div className="mt-5 flex-1 rounded-2xl border border-ink/10 bg-paper p-6 shadow-[0_14px_30px_-20px_rgba(35,32,22,0.35)]">
-                  <Icon className="h-7 w-7 text-navy/70" strokeWidth={1.6} aria-hidden="true" />
+                <div className="flex-1 rounded-2xl border border-ink/10 bg-paper p-6 shadow-[0_14px_30px_-20px_rgba(35,32,22,0.35)] sm:mt-5">
+                  <div className="flex items-start justify-between">
+                    <Icon className="h-7 w-7 text-navy/70" strokeWidth={1.6} aria-hidden="true" />
+                    <span className="stamp grid h-10 w-10 place-items-center text-terra sm:hidden" aria-hidden="true">
+                      <span className="display text-sm font-black">{k + 1}</span>
+                    </span>
+                  </div>
                   <h3 className="display mt-3 text-lg leading-tight font-black text-navy">{t}</h3>
                   <p className="mt-1.5 text-[0.84rem] leading-relaxed text-ink/60">{d}</p>
                 </div>

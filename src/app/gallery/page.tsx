@@ -58,7 +58,7 @@ export default function GalleryPage() {
                 <div key={l}>
                   <dt className="sr-only">{l}</dt>
                   <dd className="display text-3xl font-black text-cream sm:text-4xl">{n}</dd>
-                  <dd className="mt-1 text-[0.6rem] font-bold tracking-widest text-cream/50 uppercase">{l}</dd>
+                  <dd className="mt-1 text-[0.65rem] font-bold tracking-widest text-cream/50 uppercase">{l}</dd>
                 </div>
               ))}
             </dl>
@@ -101,7 +101,7 @@ export default function GalleryPage() {
                     <LabVideo src={f.src} poster={f.poster} label={`${f.title}, filmed at Siri Colour Lab`} className="absolute inset-0 h-full w-full object-cover" />
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-deep/85 via-navy-deep/5 to-transparent" />
                     <figcaption className="absolute inset-x-0 bottom-0 p-5">
-                      <span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-cream/15 px-2.5 py-1 text-[0.58rem] font-extrabold tracking-widest text-cream uppercase backdrop-blur-sm">
+                      <span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-cream/15 px-2.5 py-1 text-[0.64rem] font-extrabold tracking-widest text-cream uppercase backdrop-blur-sm">
                         <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-terra" aria-hidden="true" />
                         In our lab
                       </span>

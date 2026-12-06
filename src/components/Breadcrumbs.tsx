@@ -22,7 +22,7 @@ export function Breadcrumbs({ items, tone = "dark" }: { items: { name: string; p
                   {it.name}
                 </span>
               ) : (
-                <Link href={it.path} className={`transition ${light ? "hover:text-mustard" : "hover:text-terra"}`}>
+                <Link href={it.path} className={`hit transition ${light ? "hover:text-mustard" : "hover:text-terra"}`}>
                   {it.name}
                 </Link>
               )}

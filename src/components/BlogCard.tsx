@@ -20,7 +20,7 @@ export function BlogCard({ post, as: Heading = "h2", eager = false }: { post: Po
         />
       </div>
       <div className="flex flex-1 flex-col px-5 pt-5 pb-6">
-        <p className="text-[0.62rem] font-extrabold tracking-widest text-terra uppercase">
+        <p className="text-[0.66rem] font-extrabold tracking-widest text-terra uppercase">
           {post.category} · {formatDate(post.date)} · {post.readMins} min read
         </p>
         <Heading className="display mt-2 text-xl leading-tight font-black text-navy transition group-hover:text-terra">{post.title}</Heading>

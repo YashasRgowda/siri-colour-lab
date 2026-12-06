@@ -102,7 +102,7 @@ export default async function ServicePage({ params }: Props) {
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/60 via-transparent to-transparent" />
               </div>
               <div className="absolute -bottom-5 left-5 rounded-2xl bg-cream px-5 py-3.5 shadow-[0_20px_40px_-18px_rgba(0,0,0,0.6)] lg:-left-8">
-                <p className="text-[0.6rem] font-bold tracking-widest text-ink/45 uppercase">You get</p>
+                <p className="text-[0.65rem] font-bold tracking-widest text-ink/45 uppercase">You get</p>
                 <p className="display text-lg leading-tight font-black text-navy">{s.deliver}</p>
               </div>
             </div>
@@ -131,7 +131,7 @@ export default async function ServicePage({ params }: Props) {
                       From our studio
                     </h2>
                   </div>
-                  <Link href="/gallery" className="shrink-0 text-[0.72rem] font-extrabold tracking-widest text-terra uppercase hover:underline">
+                  <Link href="/gallery" className="hit shrink-0 text-[0.72rem] font-extrabold tracking-widest text-terra uppercase hover:underline">
                     Full gallery →
                   </Link>
                 </div>
@@ -141,7 +141,7 @@ export default async function ServicePage({ params }: Props) {
                   <LabVideo src={s.video.src} poster={s.video.poster} label={s.video.label} className="absolute inset-0 h-full w-full object-cover" />
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-navy-deep/70 to-transparent" />
                   <figcaption className="absolute bottom-4 left-4 flex items-center gap-2.5 rounded-full bg-cream/95 py-2 pr-4 pl-2.5 text-[0.72rem] font-bold text-navy shadow-lg sm:bottom-5 sm:left-5">
-                    <span className="grid h-6 w-6 place-items-center rounded-full bg-terra text-[0.55rem] text-cream" aria-hidden="true">
+                    <span className="grid h-6 w-6 place-items-center rounded-full bg-terra text-[0.66rem] text-cream" aria-hidden="true">
                       ▶
                     </span>
                     <span>
@@ -170,7 +170,7 @@ export default async function ServicePage({ params }: Props) {
                   <dl className="mt-7 rounded-2xl border border-ink/10 bg-paper px-6 py-2">
                     {s.specs.map((r) => (
                       <div key={r.label} className="flex flex-col gap-0.5 border-b border-dashed border-ink/15 py-3.5 last:border-0 sm:flex-row sm:gap-4">
-                        <dt className="w-32 shrink-0 text-[0.62rem] font-bold tracking-widest text-ink/45 uppercase sm:pt-0.5">{r.label}</dt>
+                        <dt className="w-32 shrink-0 text-[0.66rem] font-bold tracking-widest text-ink/45 uppercase sm:pt-0.5">{r.label}</dt>
                         <dd className="text-[0.88rem] leading-snug font-semibold text-navy">{r.value}</dd>
                       </div>
                     ))}
@@ -178,7 +178,7 @@ export default async function ServicePage({ params }: Props) {
                   {guide && (
                     <Link href={`/blog/${guide.slug}`} className="group mt-5 flex items-center justify-between gap-6 rounded-2xl border border-dashed border-ink/20 px-6 py-4 transition hover:border-navy">
                       <span>
-                        <span className="block text-[0.6rem] font-bold tracking-widest text-ink/40 uppercase">Read the guide</span>
+                        <span className="block text-[0.65rem] font-bold tracking-widest text-ink/40 uppercase">Read the guide</span>
                         <span className="display mt-1 block font-black text-navy group-hover:text-terra">{guide.title}</span>
                       </span>
                       <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-navy text-cream transition group-hover:rotate-45">
@@ -211,7 +211,7 @@ export default async function ServicePage({ params }: Props) {
                 <h2 id="related-title" className="display text-2xl font-black tracking-wide text-navy uppercase">
                   Often booked together
                 </h2>
-                <Link href="/services" className="shrink-0 text-[0.72rem] font-extrabold tracking-widest text-terra uppercase hover:underline">
+                <Link href="/services" className="hit shrink-0 text-[0.72rem] font-extrabold tracking-widest text-terra uppercase hover:underline">
                   All services →
                 </Link>
               </div>

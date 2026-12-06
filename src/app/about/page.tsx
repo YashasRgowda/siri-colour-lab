@@ -52,7 +52,7 @@ export default function AboutPage() {
                 <div key={l}>
                   <dt className="sr-only">{l}</dt>
                   <dd className="display text-3xl font-black text-cream sm:text-4xl">{n}</dd>
-                  <dd className="mt-1 text-[0.6rem] font-bold tracking-widest text-cream/50 uppercase">{l}</dd>
+                  <dd className="mt-1 text-[0.65rem] font-bold tracking-widest text-cream/50 uppercase">{l}</dd>
                 </div>
               ))}
             </dl>
@@ -60,7 +60,7 @@ export default function AboutPage() {
 
           <div className="hero-fade relative mx-auto w-full max-w-md lg:max-w-none">
             {/* thin offset frame for depth */}
-            <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] border border-mustard/40 lg:translate-x-6 lg:translate-y-6" aria-hidden="true" />
+            <div className="absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-[2rem] border border-mustard/40 sm:translate-x-4 sm:translate-y-4 lg:translate-x-6 lg:translate-y-6" aria-hidden="true" />
             <figure className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-[0_50px_90px_-35px_rgba(0,0,0,0.8)] ring-1 ring-white/10">
               <Image
                 src={site.founders.photo}
@@ -74,7 +74,7 @@ export default function AboutPage() {
               <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-navy-deep/85 to-transparent" />
               <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 sm:p-7">
                 <span>
-                  <span className="block text-[0.6rem] font-extrabold tracking-[0.22em] text-mustard uppercase">Founders</span>
+                  <span className="block text-[0.65rem] font-extrabold tracking-[0.22em] text-mustard uppercase">Founders</span>
                   <span className="display mt-1 block text-2xl font-black text-white sm:text-3xl">{site.founders.names}</span>
                 </span>
                 <span className="hand shrink-0 text-xl text-cream/80">est. {site.founded}</span>
@@ -104,10 +104,10 @@ export default function AboutPage() {
             {pillars.map((p, k) => (
               <Reveal key={p.n} delay={k * 0.1}>
                 <article className="group">
-                  <div className="shine relative aspect-[4/5] overflow-hidden rounded-3xl bg-navy">
+                  <div className="shine relative aspect-[5/4] overflow-hidden rounded-3xl bg-navy md:aspect-[4/5]">
                     <Image src={p.img} alt={p.alt} fill sizes="(min-width: 768px) 400px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" style={{ objectPosition: p.pos }} />
-                    <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/80 via-navy-deep/0 to-transparent" />
-                    <span className="display absolute top-5 left-6 text-sm font-black tracking-widest text-cream/80">{p.n}</span>
+                    <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/85 via-navy-deep/10 to-navy-deep/30" />
+                    <span className="display absolute top-5 left-6 text-sm font-black tracking-widest text-cream/90">{p.n}</span>
                     <div className="absolute inset-x-0 bottom-0 p-6">
                       <h3 className="display text-2xl font-black text-white uppercase">{p.t}</h3>
                       <p className="mt-1.5 min-h-[2.75rem] max-w-xs text-[0.84rem] leading-relaxed text-white/70">{p.d}</p>
@@ -136,11 +136,11 @@ export default function AboutPage() {
               </h2>
               <dl className="mt-7 grid gap-4 text-[0.92rem] leading-relaxed">
                 <div>
-                  <dt className="text-[0.62rem] font-bold tracking-widest text-ink/40 uppercase">Address</dt>
+                  <dt className="text-[0.66rem] font-bold tracking-widest text-ink/40 uppercase">Address</dt>
                   <dd className="mt-1 text-ink/75">{fullAddress}</dd>
                 </div>
                 <div>
-                  <dt className="text-[0.62rem] font-bold tracking-widest text-ink/40 uppercase">Open</dt>
+                  <dt className="text-[0.66rem] font-bold tracking-widest text-ink/40 uppercase">Open</dt>
                   <dd className="mt-1 text-ink/75">{site.hours.display}</dd>
                 </div>
               </dl>

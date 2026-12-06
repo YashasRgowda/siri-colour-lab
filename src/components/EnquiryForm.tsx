@@ -26,7 +26,7 @@ export function EnquiryForm({ defaultService = "" }: { defaultService?: string }
     window.open(whatsappLink(text), "_blank", "noopener,noreferrer");
   };
 
-  const field = "w-full rounded-xl border border-ink/15 bg-cream/60 px-4 py-3.5 text-sm text-ink outline-none transition placeholder:text-ink/40 focus:border-navy focus:bg-paper";
+  const field = "w-full rounded-xl border border-ink/15 bg-cream/60 px-4 py-3.5 text-base text-ink sm:text-sm outline-none transition placeholder:text-ink/40 focus:border-navy focus:bg-paper";
   const label = "eyebrow text-ink/50";
 
   return (
@@ -55,7 +55,7 @@ export function EnquiryForm({ defaultService = "" }: { defaultService?: string }
       </div>
       <label className="grid gap-1.5">
         <span className={label}>
-          Date or deadline <span className="lowercase">(optional)</span>
+          Date or deadline <span className="ml-1 font-semibold tracking-normal normal-case text-ink/35">(optional)</span>
         </span>
         <input value={f.date} onChange={set("date")} className={field} placeholder="e.g. wedding on 14 Feb, or prints by Friday" />
       </label>

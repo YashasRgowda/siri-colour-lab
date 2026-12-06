@@ -21,7 +21,7 @@ export function HeroEnquiry() {
       style={{ animationDelay: "0.4s" }}
     >
       <label className="relative min-w-0 flex-1">
-        <span className="block text-[0.62rem] font-bold tracking-widest text-ink/45 uppercase">Looking for</span>
+        <span className="block text-[0.66rem] font-bold tracking-widest text-ink/45 uppercase">Looking for</span>
         <span className="relative flex items-center gap-1.5">
           <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-navy" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z" />
@@ -31,7 +31,7 @@ export function HeroEnquiry() {
             value={service}
             onChange={(e) => setService(e.target.value)}
             aria-label="Service"
-            className={`w-full cursor-pointer appearance-none truncate bg-transparent pr-5 text-sm font-bold outline-none ${service ? "text-ink" : "text-ink/40"}`}
+            className={`w-full cursor-pointer appearance-none truncate bg-transparent pr-5 text-base font-bold md:text-sm outline-none ${service ? "text-ink" : "text-ink/40"}`}
           >
             <option value="">Any service</option>
             {services.map((s) => (

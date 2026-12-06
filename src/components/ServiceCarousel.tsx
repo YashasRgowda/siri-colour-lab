@@ -92,7 +92,7 @@ export function ServiceCarousel({ cards }: { cards: CarouselCard[] }) {
                     style={c.pos ? { objectPosition: c.pos } : undefined}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/85 via-navy-deep/10 to-transparent" />
-                  <span className="absolute top-3.5 left-3.5 rounded-full bg-navy-deep/55 px-3 py-1 text-[0.6rem] font-extrabold tracking-widest text-cream uppercase backdrop-blur-sm">
+                  <span className="absolute top-3.5 left-3.5 rounded-full bg-navy-deep/55 px-3 py-1 text-[0.65rem] font-extrabold tracking-widest text-cream uppercase backdrop-blur-sm">
                     {c.group}
                   </span>
                   <div className="absolute inset-x-0 bottom-0 p-5">

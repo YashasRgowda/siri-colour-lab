@@ -89,7 +89,7 @@ export function GalleryGrid({ categories }: { categories: GalleryCategory[] }) {
                 <span className="absolute inset-0 bg-gradient-to-t from-navy-deep/75 via-navy-deep/0 to-transparent opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
                 <span className="absolute inset-x-0 bottom-0 flex translate-y-2 items-end justify-between gap-3 p-4 text-left opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
                   <span>
-                    <span className="block text-[0.58rem] font-extrabold tracking-widest text-mustard uppercase">{p.catName}</span>
+                    <span className="block text-[0.64rem] font-extrabold tracking-widest text-mustard uppercase">{p.catName}</span>
                     <span className="mt-0.5 line-clamp-1 block text-[0.8rem] font-semibold text-white">{p.alt}</span>
                   </span>
                   <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-xs text-navy">
