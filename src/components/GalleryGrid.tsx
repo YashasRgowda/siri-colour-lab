@@ -71,7 +71,7 @@ export function GalleryGrid({ categories }: { categories: GalleryCategory[] }) {
         {shown.map((p, i) => {
           const t = tile(p.w / p.h, i);
           return (
-            <li key={`${cat}-${p.src}`} className={`lp-pop ${t.cls}`} style={{ animation: `lpPop 0.45s ease-out ${Math.min(i, 12) * 40}ms backwards` }}>
+            <li key={`${cat}-${p.src}`} className={`lp-pop ${t.cls}`} style={{ animation: `lpPop 0.35s ease-out ${Math.min(i, 8) * 25}ms backwards` }}>
               <button
                 type="button"
                 onClick={() => setOpen(i)}
@@ -84,6 +84,8 @@ export function GalleryGrid({ categories }: { categories: GalleryCategory[] }) {
                   fill
                   preload={i < 3}
                   sizes={t.sizes}
+                  placeholder={p.blur ? "blur" : "empty"}
+                  blurDataURL={p.blur}
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                 />
                 <span className="absolute inset-0 bg-gradient-to-t from-navy-deep/75 via-navy-deep/0 to-transparent opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
@@ -102,7 +104,7 @@ export function GalleryGrid({ categories }: { categories: GalleryCategory[] }) {
         })}
       </ul>
 
-      <Lightbox items={shown} index={open} onClose={() => setOpen(null)} onIndex={setOpen} />
+      <Lightbox items={shown.map((p, i) => ({ ...p, thumbSizes: tile(p.w / p.h, i).sizes }))} index={open} onClose={() => setOpen(null)} onIndex={setOpen} />
     </div>
   );
 }

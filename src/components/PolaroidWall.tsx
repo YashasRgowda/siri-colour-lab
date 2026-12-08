@@ -4,7 +4,9 @@ import Image from "next/image";
 import { useState } from "react";
 import { Lightbox } from "./Lightbox";
 
-export type WallPhoto = { src: string; alt: string; caption: string; pos?: string };
+export type WallPhoto = { src: string; alt: string; caption: string; pos?: string; blur?: string };
+
+const THUMB_SIZES = "(max-width: 640px) 45vw, 260px";
 
 const TILTS = ["-rotate-2", "rotate-2", "-rotate-1", "rotate-1", "-rotate-3", "rotate-3"];
 
@@ -31,7 +33,9 @@ export function PolaroidWall({ photos, layout = "row" }: { photos: WallPhoto[]; 
                   src={p.src}
                   alt={p.alt}
                   fill
-                  sizes="(max-width: 640px) 45vw, 260px"
+                  sizes={THUMB_SIZES}
+                  placeholder={p.blur ? "blur" : "empty"}
+                  blurDataURL={p.blur}
                   className="object-cover"
                   style={{ objectPosition: p.pos ?? "50% 50%" }}
                 />
@@ -41,7 +45,7 @@ export function PolaroidWall({ photos, layout = "row" }: { photos: WallPhoto[]; 
           </li>
         ))}
       </ul>
-      <Lightbox items={photos} index={open} onClose={() => setOpen(null)} onIndex={setOpen} />
+      <Lightbox items={photos.map((p) => ({ ...p, thumbSizes: THUMB_SIZES }))} index={open} onClose={() => setOpen(null)} onIndex={setOpen} />
     </>
   );
 }

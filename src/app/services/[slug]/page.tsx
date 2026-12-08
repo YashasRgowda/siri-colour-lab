@@ -13,6 +13,7 @@ import { Reveal } from "@/components/Reveal";
 import { posts } from "@/data/blog";
 import { getService, services } from "@/data/services";
 import { site, whatsappLink } from "@/data/site";
+import { blurOf } from "@/lib/blur";
 import { pageMetadata } from "@/lib/metadata";
 import { faqSchema, serviceSchema } from "@/lib/schema";
 
@@ -153,7 +154,7 @@ export default async function ServicePage({ params }: Props) {
               </Reveal>
               {s.gallery.length > 0 && (
                 <div className="mt-14">
-                  <PolaroidWall photos={s.gallery.map((g) => ({ src: g.src, alt: g.alt, caption: g.caption }))} />
+                  <PolaroidWall photos={s.gallery.map((g) => ({ src: g.src, alt: g.alt, caption: g.caption, blur: blurOf(g.src) }))} />
                 </div>
               )}
             </section>

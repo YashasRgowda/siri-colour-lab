@@ -2,8 +2,12 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    formats: ["image/avif", "image/webp"],
+    // WebP only: our photos are already WebP, and Vercel resizes WebP several times faster than AVIF,
+    // so a photo nobody has opened yet still appears quickly. Fewer variants also stay within Hobby limits.
+    formats: ["image/webp"],
     deviceSizes: [640, 828, 1080, 1280, 1600, 1920],
+    // Keep resized photos cached on Vercel for a year (they never change under the same file name).
+    minimumCacheTTL: 31536000,
   },
   poweredByHeader: false,
   async headers() {

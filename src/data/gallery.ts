@@ -1,4 +1,4 @@
-export type Photo = { src: string; alt: string; w: number; h: number };
+export type Photo = { src: string; alt: string; w: number; h: number; blur?: string };
 
 export type GalleryCategory = {
   slug: string;
