@@ -1,13 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { MobileActionBar } from "@/components/MobileActionBar";
-import { ChatOrb } from "@/components/ChatOrb";
-import { ClickBurst } from "@/components/ClickBurst";
-import { JsonLd } from "@/components/JsonLd";
-import { businessSchema, websiteSchema } from "@/lib/schema";
 import { site } from "@/data/site";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -79,21 +72,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* Enables scroll-reveal styles only when JS runs; content stays visible otherwise */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
-      <body className="site-cursor min-h-dvh antialiased">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-navy focus:px-5 focus:py-3 focus:text-cream"
-        >
-          Skip to content
-        </a>
-        <JsonLd data={[businessSchema(), websiteSchema()]} />
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-        <ClickBurst />
-        <ChatOrb />
-        <MobileActionBar />
-      </body>
+      <body className="min-h-dvh antialiased">{children}</body>
     </html>
   );
 }

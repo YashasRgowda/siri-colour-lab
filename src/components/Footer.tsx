@@ -1,10 +1,13 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { ColourWheel } from "./ColourWheel";
-import { fullAddress, site, whatsappLink } from "@/data/site";
+import { site } from "@/data/site";
+import { whatsappLink } from "@/lib/shop";
+import { getShop } from "@/server/shop";
 import { services } from "@/data/services";
 
-export function Footer() {
+export async function Footer() {
+  const shop = await getShop();
   const year = new Date().getFullYear();
   const serviceLinks = services.slice(0, 7);
   return (
@@ -74,7 +77,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <a href={whatsappLink("Hi Siri Colour Lab, I'd like to print some photos from my phone.")} target="_blank" rel="noopener noreferrer" className="transition hover:text-cream">
+                <a href={whatsappLink(shop.whatsapp, "Hi Siri Colour Lab, I'd like to print some photos from my phone.")} target="_blank" rel="noopener noreferrer" className="transition hover:text-cream">
                   Print from your phone
                 </a>
               </li>
@@ -83,15 +86,15 @@ export function Footer() {
 
           <div className="col-span-2 md:col-span-1">
             <p className="eyebrow mb-4 text-mustard">Talk to us</p>
-            <a href={`tel:${site.primaryPhone.tel}`} className="display block text-2xl font-black text-cream">
-              {site.primaryPhone.display}
+            <a href={`tel:${shop.primaryPhone.tel}`} className="display block text-2xl font-black text-cream">
+              {shop.primaryPhone.display}
             </a>
-            <a href={`mailto:${site.email}`} className="mt-1 inline-block py-1.5 text-sm text-cream/70 transition hover:text-cream">
-              {site.email}
+            <a href={`mailto:${shop.email}`} className="mt-1 inline-block py-1.5 text-sm text-cream/70 transition hover:text-cream">
+              {shop.email}
             </a>
             <div className="mt-5 flex gap-3">
               <a
-                href={whatsappLink()}
+                href={whatsappLink(shop.whatsapp)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rounded-full border border-cream/25 px-4 py-2 text-xs font-bold tracking-widest uppercase transition hover:bg-cream hover:text-navy"
@@ -109,8 +112,8 @@ export function Footer() {
             </div>
             <address className="mt-6 max-w-[16rem] text-sm leading-relaxed text-cream/55 not-italic">
               <span className="eyebrow mb-1.5 block text-cream/35">Studio</span>
-              {fullAddress}
-              <span className="mt-2 block">{site.hours.display}</span>
+              {shop.fullAddress}
+              <span className="mt-2 block">{shop.hours.display}</span>
             </address>
           </div>
         </div>

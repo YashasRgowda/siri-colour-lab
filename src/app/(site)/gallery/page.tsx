@@ -5,9 +5,8 @@ import { GalleryGrid } from "@/components/GalleryGrid";
 import { LabVideo } from "@/components/LabVideo";
 import { NavyCta } from "@/components/NavyCta";
 import { Reveal } from "@/components/Reveal";
-import { gallery } from "@/data/gallery";
 import { site } from "@/data/site";
-import { blurOf } from "@/lib/blur";
+import { getGallery } from "@/server/shop";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -31,7 +30,8 @@ const films = [
   { src: "/video/services/printing.mp4", poster: "/video/services/printing.webp", title: "Checked by hand", meta: "Every print, every order" },
 ];
 
-export default function GalleryPage() {
+export default async function GalleryPage() {
+  const gallery = await getGallery();
   const total = gallery.reduce((n, c) => n + c.photos.length, 0);
   return (
     <>
@@ -80,7 +80,7 @@ export default function GalleryPage() {
 
       <div className="map-texture">
         <div className="mx-auto max-w-7xl px-5 pt-10 pb-20 lg:px-8 lg:pb-24">
-          <GalleryGrid categories={gallery.map((c) => ({ ...c, photos: c.photos.map((p) => ({ ...p, blur: blurOf(p.src) })) }))} />
+          <GalleryGrid categories={gallery} />
 
           {/* From the lab floor: real clips, so visitors see where the prints are made */}
           <section className="mt-24" aria-labelledby="films-title">

@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { services } from "@/data/services";
-import { whatsappLink } from "@/data/site";
+import { whatsappLink } from "@/lib/shop";
 
 /** Enquiry form that composes a WhatsApp message (no backend needed). */
-export function EnquiryForm({ defaultService = "" }: { defaultService?: string }) {
+export function EnquiryForm({ whatsapp, defaultService = "" }: { whatsapp: string; defaultService?: string }) {
   const [f, setF] = useState({ name: "", phone: "", service: defaultService, date: "", message: "" });
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setF((v) => ({ ...v, [k]: e.target.value }));
@@ -23,7 +23,7 @@ export function EnquiryForm({ defaultService = "" }: { defaultService?: string }
     ]
       .filter(Boolean)
       .join("\n");
-    window.open(whatsappLink(text), "_blank", "noopener,noreferrer");
+    window.open(whatsappLink(whatsapp, text), "_blank", "noopener,noreferrer");
   };
 
   const field = "w-full rounded-xl border border-ink/15 bg-cream/60 px-4 py-3.5 text-base text-ink sm:text-sm outline-none transition placeholder:text-ink/40 focus:border-navy focus:bg-paper";

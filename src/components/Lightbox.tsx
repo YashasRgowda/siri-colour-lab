@@ -2,6 +2,7 @@
 
 import Image, { getImageProps } from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { loaderFor } from "@/lib/photoLoader";
 
 /** thumbSizes: the `sizes` the photo uses on the page, so its already-downloaded copy shows instantly. */
 export type LightboxItem = { src: string; alt: string; blur?: string; thumbSizes?: string };
@@ -11,7 +12,7 @@ const SIZES = "(min-width: 1200px) 1152px, 100vw";
 
 /** Starts downloading a photo at viewer size, so arrowing or swiping to it feels instant. */
 function warm(src: string) {
-  const { props } = getImageProps({ src, alt: "", fill: true, sizes: SIZES });
+  const { props } = getImageProps({ src, alt: "", fill: true, sizes: SIZES, loader: loaderFor(src) });
   const img = new window.Image();
   img.decoding = "async";
   if (props.sizes) img.sizes = props.sizes;
@@ -76,6 +77,7 @@ export function Lightbox({ items, index, onClose, onIndex }: { items: LightboxIt
             src={current.src}
             alt=""
             aria-hidden="true"
+            loader={loaderFor(current.src)}
             fill
             sizes={current.thumbSizes ?? "64px"}
             placeholder={current.blur ? "blur" : "empty"}
@@ -86,6 +88,7 @@ export function Lightbox({ items, index, onClose, onIndex }: { items: LightboxIt
         <Image
           src={current.src}
           alt={current.alt}
+          loader={loaderFor(current.src)}
           fill
           preload
           sizes={SIZES}

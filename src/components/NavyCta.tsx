@@ -1,7 +1,8 @@
-import { site, whatsappLink } from "@/data/site";
+import { whatsappLink } from "@/lib/shop";
+import { getShop } from "@/server/shop";
 
 /** Rounded navy call-to-action box used at the end of inner pages. */
-export function NavyCta({
+export async function NavyCta({
   eyebrow,
   title,
   text,
@@ -14,6 +15,7 @@ export function NavyCta({
   message?: string;
   cta?: string;
 }) {
+  const shop = await getShop();
   return (
     <div className="grid items-center gap-8 rounded-3xl bg-navy px-8 py-10 text-cream lg:grid-cols-[1.5fr_1fr] lg:px-12 lg:py-12">
       <div>
@@ -23,7 +25,7 @@ export function NavyCta({
       </div>
       <div className="flex flex-col gap-3">
         <a
-          href={whatsappLink(message)}
+          href={whatsappLink(shop.whatsapp, message)}
           target="_blank"
           rel="noopener noreferrer"
           className="btn-terra rounded-xl px-6 py-4 text-center text-[0.76rem] font-extrabold tracking-widest uppercase"
@@ -31,10 +33,10 @@ export function NavyCta({
           {cta}
         </a>
         <a
-          href={`tel:${site.primaryPhone.tel}`}
+          href={`tel:${shop.primaryPhone.tel}`}
           className="rounded-xl border-2 border-cream/25 px-6 py-3.5 text-center text-[0.76rem] font-extrabold tracking-widest text-cream uppercase transition hover:bg-cream hover:text-navy"
         >
-          Call {site.primaryPhone.display}
+          Call {shop.primaryPhone.display}
         </a>
       </div>
     </div>

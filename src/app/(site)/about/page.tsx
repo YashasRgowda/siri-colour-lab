@@ -4,7 +4,9 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBand } from "@/components/CtaBand";
 import { Reveal } from "@/components/Reveal";
 import { services } from "@/data/services";
-import { fullAddress, site, whatsappLink } from "@/data/site";
+import { site } from "@/data/site";
+import { whatsappLink } from "@/lib/shop";
+import { getShop } from "@/server/shop";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -21,7 +23,8 @@ const pillars = [
   { n: "03", t: "Printed here", d: "On calibrated lab printers, then checked by hand.", img: "/images/lab/press-operator.webp", alt: "Fresh prints checked by hand at the Siri Colour Lab press", pos: "70% 50%" },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const shop = await getShop();
   const years = new Date().getFullYear() - site.founded;
   const [first, second] = site.founders.names.split(" & ");
   return (
@@ -46,7 +49,7 @@ export default function AboutPage() {
             <dl className="mt-10 grid max-w-md grid-cols-3 gap-6 border-t border-cream/15 pt-6">
               {[
                 [`${years}+`, "Years"],
-                [`${site.rating.value}★`, `${site.rating.count} reviews`],
+                [`${shop.rating.value}★`, `${shop.rating.count} reviews`],
                 [String(services.length), "Services"],
               ].map(([n, l]) => (
                 <div key={l}>
@@ -137,11 +140,11 @@ export default function AboutPage() {
               <dl className="mt-7 grid gap-4 text-[0.92rem] leading-relaxed">
                 <div>
                   <dt className="text-[0.66rem] font-bold tracking-widest text-ink/40 uppercase">Address</dt>
-                  <dd className="mt-1 text-ink/75">{fullAddress}</dd>
+                  <dd className="mt-1 text-ink/75">{shop.fullAddress}</dd>
                 </div>
                 <div>
                   <dt className="text-[0.66rem] font-bold tracking-widest text-ink/40 uppercase">Open</dt>
-                  <dd className="mt-1 text-ink/75">{site.hours.display}</dd>
+                  <dd className="mt-1 text-ink/75">{shop.hours.display}</dd>
                 </div>
               </dl>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -149,7 +152,7 @@ export default function AboutPage() {
                   Get directions
                 </a>
                 <a
-                  href={whatsappLink("Hi Siri Colour Lab, I'd like to visit the studio.")}
+                  href={whatsappLink(shop.whatsapp, "Hi Siri Colour Lab, I'd like to visit the studio.")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="rounded-full border-2 border-navy/20 px-6 py-3 text-[0.72rem] font-extrabold tracking-widest text-navy uppercase transition hover:border-navy hover:bg-navy hover:text-cream"

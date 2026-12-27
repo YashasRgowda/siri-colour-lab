@@ -12,7 +12,8 @@ import { PolaroidWall } from "@/components/PolaroidWall";
 import { Reveal } from "@/components/Reveal";
 import { posts } from "@/data/blog";
 import { getService, services } from "@/data/services";
-import { site, whatsappLink } from "@/data/site";
+import { whatsappLink } from "@/lib/shop";
+import { getShop } from "@/server/shop";
 import { blurOf } from "@/lib/blur";
 import { pageMetadata } from "@/lib/metadata";
 import { faqSchema, serviceSchema } from "@/lib/schema";
@@ -47,6 +48,7 @@ export default async function ServicePage({ params }: Props) {
   const others = services.filter((x) => x.slug !== s.slug && !s.related.includes(x.slug) && x.group !== s.group);
   const related = [...picked, ...more, ...others].slice(0, 4);
 
+  const shop = await getShop();
   const guide = posts.find((p) => p.service === s.slug);
   const msg = `Hi Siri Colour Lab, I'm interested in ${s.title}. Could you share details?`;
 
@@ -73,7 +75,7 @@ export default async function ServicePage({ params }: Props) {
               <p className="mt-5 max-w-md text-[0.98rem] leading-relaxed text-cream/70">{s.line}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
-                  href={whatsappLink(msg)}
+                  href={whatsappLink(shop.whatsapp, msg)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-terra rounded-full px-7 py-3.5 text-[0.72rem] font-extrabold tracking-widest uppercase"
@@ -81,7 +83,7 @@ export default async function ServicePage({ params }: Props) {
                   Get a quote
                 </a>
                 <a
-                  href={`tel:${site.primaryPhone.tel}`}
+                  href={`tel:${shop.primaryPhone.tel}`}
                   className="rounded-full border-2 border-cream/25 px-7 py-3.5 text-[0.72rem] font-extrabold tracking-widest text-cream uppercase transition hover:border-cream hover:bg-cream hover:text-navy"
                 >
                   Call us

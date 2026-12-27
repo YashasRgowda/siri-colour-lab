@@ -15,7 +15,7 @@ function wheelPaths(r = 50, inner = 20) {
   });
 }
 
-export function ogImage({ eyebrow, title }: { eyebrow: string; title: string }) {
+export function ogImage({ eyebrow, title, rating }: { eyebrow: string; title: string; rating: { value: number; count: number } }) {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", background: "#0d3b85", color: "white", position: "relative", padding: 72, flexDirection: "column", justifyContent: "space-between" }}>
@@ -41,7 +41,7 @@ export function ogImage({ eyebrow, title }: { eyebrow: string; title: string }) 
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 24, color: "rgba(255,255,255,0.7)" }}>
           <div style={{ display: "flex" }}>Gandhi Bazaar, Basavanagudi, Bengaluru</div>
-          <div style={{ display: "flex" }}>Rated 4.5 / 5 on Google · 95 reviews</div>
+          <div style={{ display: "flex" }}>Rated {rating.value} / 5 on Google · {rating.count} reviews</div>
         </div>
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 8, display: "flex", background: "#c05621" }} />
       </div>

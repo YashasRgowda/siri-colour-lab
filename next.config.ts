@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 31536000,
   },
   poweredByHeader: false,
+  // The local test database (admin panel in `npm run dev`) must never be bundled into the live site.
+  serverExternalPackages: ["@electric-sql/pglite"],
+  outputFileTracingExcludes: { "*": ["node_modules/@electric-sql/pglite/**"] },
   async headers() {
     return [
       {

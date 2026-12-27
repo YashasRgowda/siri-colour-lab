@@ -7,7 +7,9 @@ import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { LabVideo } from "@/components/LabVideo";
 import { Reveal } from "@/components/Reveal";
-import { site, whatsappLink } from "@/data/site";
+import { site } from "@/data/site";
+import { whatsappLink } from "@/lib/shop";
+import { getShop } from "@/server/shop";
 import { pageMetadata } from "@/lib/metadata";
 import { faqSchema } from "@/lib/schema";
 
@@ -50,7 +52,8 @@ const steps = [
   { Icon: Package, t: "Collect", d: "Packed and ready for your client at our Gandhi Bazaar lab." },
 ];
 
-export default function ForPhotographers() {
+export default async function ForPhotographers() {
+  const shop = await getShop();
   return (
     <>
       <JsonLd data={faqSchema(faqs)} />
@@ -72,7 +75,7 @@ export default function ForPhotographers() {
             <p className="mt-5 max-w-md text-[0.98rem] leading-relaxed text-cream/70">Bangalore studios send us their albums and prints. Same colour, every order.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
-                href={whatsappLink(tradeMsg)}
+                href={whatsappLink(shop.whatsapp, tradeMsg)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-terra rounded-full px-7 py-3.5 text-center text-[0.72rem] font-extrabold tracking-widest uppercase"
@@ -80,7 +83,7 @@ export default function ForPhotographers() {
                 Get the rate card
               </a>
               <a
-                href={`tel:${site.primaryPhone.tel}`}
+                href={`tel:${shop.primaryPhone.tel}`}
                 className="rounded-full border-2 border-cream/25 px-7 py-3.5 text-center text-[0.72rem] font-extrabold tracking-widest text-cream uppercase transition hover:border-cream hover:bg-cream hover:text-navy"
               >
                 Call the lab
@@ -164,7 +167,7 @@ export default function ForPhotographers() {
               </h2>
               <p className="mt-4 max-w-sm text-[0.92rem] leading-relaxed text-cream/65">Pick the pad, sheet and finish. We&apos;ll match it on every reprint.</p>
               <a
-                href={whatsappLink(tradeMsg)}
+                href={whatsappLink(shop.whatsapp, tradeMsg)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-8 inline-flex rounded-full bg-cream px-6 py-3 text-[0.72rem] font-extrabold tracking-widest text-navy uppercase transition hover:-translate-y-0.5 hover:bg-white"

@@ -5,22 +5,27 @@ import { EnquiryForm } from "@/components/EnquiryForm";
 import { WhatsAppIcon } from "@/components/Icons";
 import { Reveal } from "@/components/Reveal";
 import { GlassIcon } from "@/components/ui";
-import { fullAddress, site, whatsappLink } from "@/data/site";
+import { site } from "@/data/site";
+import { whatsappLink } from "@/lib/shop";
+import { getShop } from "@/server/shop";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Contact & Directions, Gandhi Bazaar",
-  description:
-    "Visit Siri Colour Lab on E.A.T. Street, Bugle Rock Road, opp. Cosmos Bank, Gandhi Bazaar, Basavanagudi, Bengaluru 560004. Call +91 99161 41338 or WhatsApp us.",
-  path: "/contact",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const shop = await getShop();
+  return pageMetadata({
+    title: "Contact & Directions, Gandhi Bazaar",
+    description: `Visit Siri Colour Lab: ${shop.fullAddress}. Call ${shop.primaryPhone.display} or WhatsApp us.`,
+    path: "/contact",
+  });
+}
 
-export default function ContactPage() {
-  const otherPhones = site.phones.filter((p) => p.tel !== site.primaryPhone.tel);
+export default async function ContactPage() {
+  const shop = await getShop();
+  const otherPhones = shop.phones.slice(1);
   const cards = [
-    { href: `tel:${site.primaryPhone.tel}`, Icon: <Phone strokeWidth={1.8} aria-hidden="true" />, label: "Call us", value: site.primaryPhone.display, sub: site.hours.display },
-    { href: whatsappLink(), Icon: <WhatsAppIcon />, label: "WhatsApp", value: "Chat with the lab", sub: "Send photos, sizes or questions" },
-    { href: `mailto:${site.email}`, Icon: <Mail strokeWidth={1.8} aria-hidden="true" />, label: "Email", value: site.email, sub: "For files and bulk orders" },
+    { href: `tel:${shop.primaryPhone.tel}`, Icon: <Phone strokeWidth={1.8} aria-hidden="true" />, label: "Call us", value: shop.primaryPhone.display, sub: shop.hours.display },
+    { href: whatsappLink(shop.whatsapp), Icon: <WhatsAppIcon />, label: "WhatsApp", value: "Chat with the lab", sub: "Send photos, sizes or questions" },
+    { href: `mailto:${shop.email}`, Icon: <Mail strokeWidth={1.8} aria-hidden="true" />, label: "Email", value: shop.email, sub: "For files and bulk orders" },
   ];
   return (
     <div className="map-texture">
@@ -55,7 +60,7 @@ export default function ContactPage() {
             <Reveal delay={0.24}>
               <div className="rounded-2xl border border-dashed border-ink/20 px-6 py-5 text-sm leading-relaxed text-ink/55">
                 <p className="eyebrow mb-1.5 text-ink/40">Studio address</p>
-                <address className="not-italic">{fullAddress}</address>
+                <address className="not-italic">{shop.fullAddress}</address>
                 <p className="mt-2">
                   Also on{" "}
                   {otherPhones.map((p, i) => (
@@ -86,7 +91,7 @@ export default function ContactPage() {
             <div className="rounded-3xl border border-ink/10 bg-paper p-8 shadow-[0_24px_60px_-30px_rgba(6,28,78,0.35)] lg:p-10">
               <h2 className="display text-2xl font-black tracking-tight text-navy uppercase">Send an enquiry</h2>
               <p className="mt-1.5 mb-7 text-[0.88rem] text-ink/55">We&apos;ll reply on WhatsApp with options and a quote.</p>
-              <EnquiryForm />
+              <EnquiryForm whatsapp={shop.whatsapp} />
             </div>
           </Reveal>
         </div>

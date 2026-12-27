@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import type { GalleryCategory } from "@/data/gallery";
 import { Lightbox } from "./Lightbox";
+import { loaderFor } from "@/lib/photoLoader";
 
 /**
  * Sticky category pills + an even bento grid (fixed row height, so nothing looks ragged).
@@ -81,6 +82,7 @@ export function GalleryGrid({ categories }: { categories: GalleryCategory[] }) {
                 <Image
                   src={p.src}
                   alt={p.alt}
+                  loader={loaderFor(p.src)}
                   fill
                   preload={i < 3}
                   sizes={t.sizes}
@@ -103,6 +105,7 @@ export function GalleryGrid({ categories }: { categories: GalleryCategory[] }) {
           );
         })}
       </ul>
+      {all.length === 0 && <p className="py-16 text-center text-lg text-ink/55">New photos are on the way. Message us on WhatsApp to see our latest work.</p>}
 
       <Lightbox items={shown.map((p, i) => ({ ...p, thumbSizes: tile(p.w / p.h, i).sizes }))} index={open} onClose={() => setOpen(null)} onIndex={setOpen} />
     </div>

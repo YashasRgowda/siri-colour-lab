@@ -16,7 +16,9 @@ import { SnapRow } from "@/components/SnapRow";
 import { SpreadStack } from "@/components/SpreadStack";
 import { GlassIcon, Pill, PillLink } from "@/components/ui";
 import { getService, services } from "@/data/services";
-import { site, whatsappLink } from "@/data/site";
+import { site } from "@/data/site";
+import { whatsappLink } from "@/lib/shop";
+import { getShop } from "@/server/shop";
 import { pageMetadata } from "@/lib/metadata";
 import { faqSchema } from "@/lib/schema";
 
@@ -70,13 +72,13 @@ const mostBooked: { slug: string; badge: string }[] = [
   { slug: "portrait-family-photography", badge: "Walk-in studio" },
 ];
 
-const homeFaqs = [
+const homeFaqs = (hours: string, address: string) => [
   { q: "Do I have to pay anything to enquire?", a: "No. Asking costs nothing. Tell us what you need and we'll reply with options and a quote before anything is booked." },
   { q: "Do you only shoot, or print as well?", a: "Both. We photograph, then design, print, bind and frame everything in our own lab, so one team looks after it from start to finish." },
   { q: "How much does a wedding package cost?", a: "Packages are built around your events, the number of days and your album choice. WhatsApp us your dates and we'll send a custom quote." },
   { q: "Can I print photos from my phone?", a: "Yes. WhatsApp or email your photos with the sizes and quantity you want, then collect the prints from the lab." },
   { q: "Do you print albums for other photographers?", a: "Yes, at trade rates. See our For Studios page or message us on WhatsApp for the current rate card." },
-  { q: "Where is the studio?", a: `On E.A.T. Street, Bugle Rock Road, opposite Cosmos Bank, Gandhi Bazaar, Basavanagudi. Open ${site.hours.display}.` },
+  { q: "Where is the studio?", a: `At ${address}. Open ${hours}.` },
 ];
 
 const spreads = [
@@ -99,10 +101,12 @@ const reels = [
   { slug: "finished-albums", title: "Wedding spreads" },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const shop = await getShop();
+  const faqs = homeFaqs(shop.hours.display, shop.fullAddress);
   return (
     <>
-      <JsonLd data={faqSchema(homeFaqs)} />
+      <JsonLd data={faqSchema(faqs)} />
 
       {/* ─────────── HERO: studio backdrop · giant wordmark · couple in front ─────────── */}
       <section className={`${playfair.variable} sticky top-0 h-svh min-h-[640px] w-full overflow-hidden bg-navy-deep`}>
@@ -155,10 +159,10 @@ export default function Home() {
                 Shot, Designed &amp; Printed.
               </h2>
               <p className="mt-3 text-sm font-semibold text-white/70">
-                <span className="text-mustard">★</span> {site.rating.value} on Google · since {site.founded}
+                <span className="text-mustard">★</span> {shop.rating.value} on Google · since {site.founded}
               </p>
             </div>
-            <HeroEnquiry />
+            <HeroEnquiry whatsapp={shop.whatsapp} />
           </div>
         </div>
       </section>
@@ -299,7 +303,7 @@ export default function Home() {
                               <p className="display text-[0.85rem] font-black text-ink sm:text-base">{s.deliver}</p>
                             </div>
                             <a
-                              href={whatsappLink(`Hi Siri Colour Lab, I'm interested in ${s.title}. Could you share details?`)}
+                              href={whatsappLink(shop.whatsapp, `Hi Siri Colour Lab, I'm interested in ${s.title}. Could you share details?`)}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="btn-terra w-full shrink-0 rounded-full px-3 py-2 text-center text-[0.65rem] font-extrabold tracking-widest uppercase sm:w-auto sm:px-4 sm:py-2.5 sm:text-[0.68rem]"
@@ -333,7 +337,7 @@ export default function Home() {
                   </p>
                   <div className="mt-7 flex flex-wrap gap-3">
                     <a
-                      href={whatsappLink()}
+                      href={whatsappLink(shop.whatsapp)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn-navy rounded-full px-6 py-3 text-[0.7rem] font-extrabold tracking-widest uppercase"
@@ -341,7 +345,7 @@ export default function Home() {
                       Ask us anything
                     </a>
                     <a
-                      href={`tel:${site.primaryPhone.tel}`}
+                      href={`tel:${shop.primaryPhone.tel}`}
                       className="rounded-full border-2 border-navy/20 px-6 py-3 text-[0.7rem] font-extrabold tracking-widest text-navy uppercase transition hover:border-navy hover:bg-navy hover:text-cream"
                     >
                       Call us
@@ -349,7 +353,7 @@ export default function Home() {
                   </div>
                 </div>
               </Reveal>
-              <FaqList faqs={homeFaqs} />
+              <FaqList faqs={faqs} />
             </div>
           </div>
         </section>
@@ -369,7 +373,7 @@ export default function Home() {
             <div className="mt-14 grid grid-cols-2 gap-y-10 border-y-2 border-dashed border-ink/15 py-10 lg:grid-cols-4">
               {[
                 [`${years}+`, "years in Gandhi Bazaar"],
-                [`${site.rating.value}★`, "Google rating"],
+                [`${shop.rating.value}★`, "Google rating"],
                 ["42×100″", "largest print size"],
                 [String(services.length), "services, one roof"],
               ].map(([k, v]) => (

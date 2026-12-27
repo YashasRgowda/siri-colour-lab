@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ColourWheel } from "./ColourWheel";
-import { whatsappLink } from "@/data/site";
+import { whatsappLink } from "@/lib/shop";
 
 const KEY = "siri-orb-dismissed";
 
@@ -20,7 +20,7 @@ function wasDismissed() {
  * visitor has scrolled past the first screen, so it never sits on top of the hero.
  * On the homepage the orb itself waits too: the hero already has its own quote bar.
  */
-export function ChatOrb() {
+export function ChatOrb({ whatsapp }: { whatsapp: string }) {
   const pathname = usePathname();
   const [dismissed, setDismissed] = useState(wasDismissed);
   const [past, setPast] = useState(false);
@@ -40,7 +40,7 @@ export function ChatOrb() {
     }
   };
 
-  const link = whatsappLink();
+  const link = whatsappLink(whatsapp);
   const bubble = past && !dismissed;
   const show = pathname !== "/" || past;
 

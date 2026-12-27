@@ -2,16 +2,16 @@
 
 import { useState } from "react";
 import { services } from "@/data/services";
-import { whatsappLink } from "@/data/site";
+import { whatsappLink } from "@/lib/shop";
 
 /** Hero quote pill: pick a service → WhatsApp opens with it filled in. */
-export function HeroEnquiry() {
+export function HeroEnquiry({ whatsapp }: { whatsapp: string }) {
   const [service, setService] = useState("");
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const msg = service ? `Hi Siri Colour Lab, I'd like a quote for ${service}.` : "Hi Siri Colour Lab, I'd like a quote.";
-    window.open(whatsappLink(msg), "_blank", "noopener,noreferrer");
+    window.open(whatsappLink(whatsapp, msg), "_blank", "noopener,noreferrer");
   };
 
   return (

@@ -1,11 +1,12 @@
-import { fullAddress, site } from "@/data/site";
+import { site } from "@/data/site";
+import type { ShopView } from "@/lib/shop";
 import { services, type Faq, type Service } from "@/data/services";
 
 const abs = (path: string) => `${site.url}${path}`;
 export const BUSINESS_ID = `${site.url}/#business`;
 
-export function businessSchema() {
-  const sameAs = [site.mapsPlaceUrl, ...Object.values(site.social).filter(Boolean)];
+export function businessSchema(shop: ShopView) {
+  const sameAs = [site.mapsPlaceUrl, ...Object.values(shop.social).filter(Boolean)];
   return {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "ProfessionalService"],
@@ -17,8 +18,8 @@ export function businessSchema() {
     url: site.url,
     logo: abs("/icon.svg"),
     image: [abs("/images/lab-storefront.webp"), abs("/images/album-showcase.webp"), abs("/images/wedding-couple-traditional.webp")],
-    telephone: site.primaryPhone.tel,
-    email: site.email,
+    telephone: shop.primaryPhone.tel,
+    email: shop.email,
     foundingDate: String(site.founded),
     founder: { "@type": "Person", name: site.owner },
     priceRange: "₹₹",
@@ -26,22 +27,22 @@ export function businessSchema() {
     paymentAccepted: "Cash, UPI, Credit Card, Debit Card, Net Banking",
     address: {
       "@type": "PostalAddress",
-      streetAddress: `${site.address.line1}, ${site.address.line2}`,
-      addressLocality: `${site.address.area}, ${site.address.city}`,
-      addressRegion: site.address.region,
-      postalCode: site.address.postalCode,
-      addressCountry: site.address.country,
+      streetAddress: [shop.address.line1, shop.address.line2].filter(Boolean).join(", "),
+      addressLocality: [shop.address.area, shop.address.city].filter(Boolean).join(", "),
+      addressRegion: shop.address.region,
+      postalCode: shop.address.postalCode,
+      addressCountry: shop.address.country,
     },
     geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
     hasMap: site.mapsPlaceUrl,
-    openingHoursSpecification: site.hours.schema.map((h) => ({
+    openingHoursSpecification: shop.hours.schema.map((h) => ({
       "@type": "OpeningHoursSpecification",
       dayOfWeek: h.days,
       opens: h.opens,
       closes: h.closes,
     })),
     areaServed: site.areasServed.map((name) => ({ "@type": "Place", name: `${name}, Bengaluru` })),
-    contactPoint: site.phones.map((p) => ({
+    contactPoint: shop.phones.map((p) => ({
       "@type": "ContactPoint",
       telephone: p.tel,
       contactType: "customer service",
@@ -111,7 +112,6 @@ export function breadcrumbSchema(items: { name: string; path: string }[]) {
   };
 }
 
-export { fullAddress };
 
 export function articleSchema(p: import("@/data/blog").Post) {
   return {

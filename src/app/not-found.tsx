@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ColourWheel } from "@/components/ColourWheel";
+import { SiteChrome } from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
+    <SiteChrome>
     <section className="map-texture flex min-h-[75dvh] items-center justify-center px-5 pb-24 text-center">
       <div className="flex flex-col items-center">
         <figure className="polaroid relative w-56 -rotate-3">
@@ -34,5 +36,6 @@ export default function NotFound() {
         </div>
       </div>
     </section>
+    </SiteChrome>
   );
 }

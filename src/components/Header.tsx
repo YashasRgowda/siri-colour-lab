@@ -5,13 +5,14 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, Phone, X } from "lucide-react";
 import { Logo } from "./Logo";
-import { hasDarkHero, nav, site, whatsappLink } from "@/data/site";
+import { hasDarkHero, nav } from "@/data/site";
+import { whatsappLink } from "@/lib/shop";
 
 /**
  * Transparent over the hero, then a floating navy pill once the page scrolls.
  * Phones get a navy menu panel.
  */
-export function Header() {
+export function Header({ phone, whatsapp }: { phone: { display: string; tel: string }; whatsapp: string }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -79,8 +80,8 @@ export function Header() {
 
           <div className="flex items-center gap-2">
             <a
-              href={`tel:${site.primaryPhone.tel}`}
-              aria-label={`Call ${site.primaryPhone.display}`}
+              href={`tel:${phone.tel}`}
+              aria-label={`Call ${phone.display}`}
               className={`grid h-10 w-10 place-items-center rounded-full border transition hover:-translate-y-0.5 ${
                 light ? "border-white/25 text-white hover:border-white/60" : "border-ink/20 text-navy hover:border-navy"
               }`}
@@ -88,7 +89,7 @@ export function Header() {
               <Phone className="h-[1.05rem] w-[1.05rem]" strokeWidth={2} aria-hidden="true" />
             </a>
             <a
-              href={whatsappLink()}
+              href={whatsappLink(whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
               className={`glow-ring hidden items-center gap-2 rounded-full py-2 pr-2 pl-5 text-[0.72rem] font-extrabold tracking-widest uppercase transition hover:-translate-y-0.5 md:flex ${
@@ -137,7 +138,7 @@ export function Header() {
               ))}
             </nav>
             <a
-              href={whatsappLink()}
+              href={whatsappLink(whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-3 block w-full rounded-xl bg-white px-5 py-3.5 text-center text-sm font-extrabold tracking-widest text-navy uppercase"

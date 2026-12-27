@@ -22,6 +22,10 @@ next-env.d.ts
 # local tooling
 .claude/
 
+# admin panel test mode (npm run dev without Neon / Cloudinary)
+.data/
+public/uploads/
+
 # private: client brief, call notes, pricing proposals, old design backup
 notes/
 backup/
