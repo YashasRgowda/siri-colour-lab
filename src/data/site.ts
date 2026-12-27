@@ -8,7 +8,7 @@ export const site = {
   name: "Siri Colour Lab",
   nameKannada: "ಸಿರಿ ಕಲರ್ ಲ್ಯಾಬ್",
   tagline: "For fine prints",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.siricolourlab.com").replace(/\/$/, ""),
+  url: "https://www.siricolourlab.com",
   founded: 2013,
   owner: "Shylaja Pradeep",
   /** Husband-and-wife founders shown on the About page (names confirmed 4 Dec 2026). */

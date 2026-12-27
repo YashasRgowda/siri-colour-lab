@@ -82,13 +82,13 @@ All four are listed in `.env.example`. Without them the panel shows a friendly "
 - [ ] **Address**: Google Maps says `#18/1/55`; their brochure and signboard say `18/55`. Pick one and use it **exactly the same** on the website (`/admin` → Shop details), the Google Business Profile and directories (Justdial, Sulekha, magicpin, WedMeGood).
 - [ ] **Opening hours**: currently `Mon–Sun 10 AM – 9 PM` (Google only shows "closes 9 PM"). The owners can fix this in `/admin` → Shop details.
 - [ ] **WhatsApp number**: currently 99161 41338. Editable in `/admin` → Shop details.
-- [ ] **Domain**: `siricolourlab.com` is registered at GoDaddy but only shows a parking page (checked 25 Dec 2026). Confirm the owners hold that GoDaddy account, then point it at Vercel.
+- [x] **Domain**: `siricolourlab.com` (GoDaddy, paid until 22 Dec 2027) points to Vercel since 27 Dec 2026. `www` is the main address. Ask the owners to turn on auto-renew.
 - [ ] **Social links** (Instagram / YouTube / Facebook): the owners paste them in `/admin` → Shop details. They're added to schema automatically.
 - [ ] Pre-wedding couple sets (3–4 couples × 25–30 photos), YouTube film links, and photos of corporate/school shoots, mugs, T-shirts and acrylic prints.
 
 ## Launch checklist
 
-1. Deploy (Vercel recommended). Set `NEXT_PUBLIC_SITE_URL=https://www.siricolourlab.com` and the four admin variables above.
+1. Deploy (Vercel recommended). Set the four admin variables above. The site address used for Google is `url` in `src/data/site.ts`.
 2. **Google Search Console**: add the domain property, paste the code into `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, submit `/sitemap.xml`.
 3. **Bing Webmaster Tools**: import from Search Console (`NEXT_PUBLIC_BING_SITE_VERIFICATION`).
 4. **Google Business Profile**: add the website URL, use primary category "Photo lab" or "Photographer" plus secondary categories (Photography studio, Wedding photographer, Photo shop, Printing service), add services, upload 20+ real photos and post weekly.
